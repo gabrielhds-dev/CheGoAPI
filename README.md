@@ -14,7 +14,7 @@ API REST desenvolvida com **Java e Spring Boot** para gerenciamento de clientes,
 
 **URL base:**
 ```text
-http://localhost:8080
+https://chegoapi.onrender.com/clientes
 ```
 
 > Os endpoints abaixo são uma proposta de padronização para a API. Ajuste os caminhos conforme os `@RequestMapping` definidos nos seus controllers.
