@@ -27,15 +27,15 @@ Endpoints responsáveis pelo gerenciamento dos clientes.
 
 | Método | Endpoint | Descrição |
 |---|---|---|
-| GET | `/api/clientes` | Listar todos os clientes |
-| GET | `/api/clientes/{id}` | Buscar cliente por ID |
-| POST | `/api/clientes` | Cadastrar novo cliente |
-| PUT | `/api/clientes/{id}` | Atualizar cliente |
-| DELETE | `/api/clientes/{id}` | Excluir cliente |
+| GET | `/clientes` | Listar todos os clientes |
+| GET | `/clientes/{id}` | Buscar cliente por ID |
+| POST | `/clientes` | Cadastrar novo cliente |
+| PUT | `/clientes/{id}` | Atualizar cliente |
+| DELETE | `/clientes/{id}` | Excluir cliente |
 
 ### Exemplo de cadastro
 
-**POST** `/api/clientes`
+**POST** `/clientes`
 
 ```json
 {
@@ -53,11 +53,11 @@ Endpoints responsáveis pelo gerenciamento dos restaurantes.
 
 | Método | Endpoint | Descrição |
 |---|---|---|
-| GET | `/api/restaurantes` | Listar todos os restaurantes |
-| GET | `/api/restaurantes/{id}` | Buscar restaurante por ID |
-| POST | `/api/restaurantes` | Cadastrar novo restaurante |
-| PUT | `/api/restaurantes/{id}` | Atualizar restaurante |
-| DELETE | `/api/restaurantes/{id}` | Excluir restaurante |
+| GET | `/restaurantes` | Listar todos os restaurantes |
+| GET | `/restaurantes/{id}` | Buscar restaurante por ID |
+| POST | `/restaurantes` | Cadastrar novo restaurante |
+| PUT | `/restaurantes/{id}` | Atualizar restaurante |
+| DELETE | `/restaurantes/{id}` | Excluir restaurante |
 
 ### Exemplo de cadastro
 
@@ -79,11 +79,11 @@ Endpoints responsáveis pelo gerenciamento completo dos produtos disponíveis no
 
 | Método | Endpoint | Descrição |
 |---|---|---|
-| GET | `/api/produtos` | Listar todos os produtos |
-| GET | `/api/produtos/{id}` | Buscar produto por ID |
-| POST | `/api/produtos` | Cadastrar novo produto |
-| PUT | `/api/produtos/{id}` | Atualizar produto |
-| DELETE | `/api/produtos/{id}` | Excluir produto |
+| GET | `/produtos` | Listar todos os produtos |
+| GET | `/produtos/{id}` | Buscar produto por ID |
+| POST | `/produtos` | Cadastrar novo produto |
+| PUT | `/produtos/{id}` | Atualizar produto |
+| DELETE | `/produtos/{id}` | Excluir produto |
 
 ### Exemplo de cadastro
 
