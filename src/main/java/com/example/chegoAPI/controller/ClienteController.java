@@ -65,10 +65,8 @@ public class ClienteController {
     }
 
     @DeleteMapping("/clientes/{id}")
-    public ResponseEntity<ClienteResponseDTO> deleteCliente(@PathVariable Long id) {
-
+    public ResponseEntity<Void> deleteCliente(@PathVariable Long id) {
         clienteService.deleteCliente(id);
-
-        return ResponseEntity.notFound().build();
+        return ResponseEntity.noContent().build();
     }
 }

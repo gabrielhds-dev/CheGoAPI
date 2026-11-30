@@ -70,17 +70,29 @@ public class ClienteService {
         );
     }
 
-    public ClienteResponseDTO putCliente(Long id, ClienteRequestDTO clienteRequestDTO){
+
+    public ClienteResponseDTO putCliente(Long id, ClienteRequestDTO clienteRequestDTO) {
+
         Cliente cliente = clienteRepository.findById(id)
-                .orElseThrow(() ->
-                        new RuntimeException("cliente nao encontrado"));
+                .orElseThrow(() -> new RuntimeException("cliente nao encontrado"));
+
         cliente.setNome(clienteRequestDTO.getNome());
-        cliente.setSenha(clienteRequestDTO.getSenha());
         cliente.setEndereco(clienteRequestDTO.getEndereco());
 
+        // Só altera a senha se uma nova senha for informada
+        if (clienteRequestDTO.getSenha() != null
+                && !clienteRequestDTO.getSenha().isBlank()) {
+
+            cliente.setSenha(clienteRequestDTO.getSenha());
+        }
+
+        // O e-mail permanece inalterado
+
         Cliente clienteSaved = clienteRepository.save(cliente);
+
         return clienteMapper.toResponse(clienteSaved);
     }
+
 
     public void deleteCliente(Long id){
         Cliente cliente = clienteRepository.findById(id)
