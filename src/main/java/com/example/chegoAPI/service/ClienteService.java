@@ -8,6 +8,9 @@ import com.example.chegoAPI.model.Cliente;
 import com.example.chegoAPI.repository.ClienteRepository;
 import org.springframework.stereotype.Service;
 
+import com.example.chegoAPI.dto.request.LoginRequestDTO;
+import com.example.chegoAPI.dto.response.LoginResponseDTO;
+
 import java.util.List;
 
 @Service
@@ -41,6 +44,30 @@ public class ClienteService {
 
         return clienteMapper.toResponse(clienteSaved);
 
+    }
+
+    public LoginResponseDTO loginCliente(LoginRequestDTO loginRequestDTO) {
+
+        // Busca o cliente pelo e-mail
+        Cliente cliente = clienteRepository.findByEmail(loginRequestDTO.getEmail());
+
+        // Verifica se o cliente existe
+        if (cliente == null) {
+            throw new RuntimeException("E-mail ou senha incorretos");
+        }
+
+        // Verifica se a senha está correta
+        if (!cliente.getSenha().equals(loginRequestDTO.getSenha())) {
+            throw new RuntimeException("E-mail ou senha incorretos");
+        }
+
+        // Retorna os dados do cliente, sem a senha
+        return new LoginResponseDTO(
+                cliente.getId(),
+                cliente.getNome(),
+                cliente.getEmail(),
+                cliente.getEndereco()
+        );
     }
 
     public ClienteResponseDTO putCliente(Long id, ClienteRequestDTO clienteRequestDTO){
